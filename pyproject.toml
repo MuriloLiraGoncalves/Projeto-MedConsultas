@@ -1,0 +1,41 @@
+
+[tool.poetry]
+name = "med-consultas"
+version = "0.1.0"
+description = "API RESTful de gerenciamento de consultas medicas"
+authors = ["Murilo <murilolira77@gmail.com>"]
+readme = "README.md"
+packages = [{ include = "apps" }, { include = "config" }]
+
+[tool.poetry.dependencies]
+python = ">=3.13,<3.14"
+django = "~5.2"
+djangorestframework = "~3.16"
+psycopg = { version = "^3.2", extras = ["binary"] }
+django-environ = "^0.12"
+django-cors-headers = "^4.7"
+drf-spectacular = "^0.28"
+gunicorn = "^23.0"
+python-json-logger = "^3.2"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.9"
+coverage = "^7.6"
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.coverage.run]
+source = ["apps"]
+omit = ["*/migrations/*", "*/tests/*", "config/*", "manage.py"]
+
+[tool.coverage.report]
+fail_under = 70
