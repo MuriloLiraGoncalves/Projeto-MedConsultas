@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "drf_spectacular",
     "apps.core.apps.CoreConfig",
+    "apps.profissionais.apps.ProfissionaisConfig",
     "apps.consultas.apps.ConsultasConfig",
 ]
 
